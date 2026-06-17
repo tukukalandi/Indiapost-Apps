@@ -6,14 +6,13 @@ import { AppRecord, CATEGORIES } from "../types";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/Card";
 import { Button } from "../components/ui/Button";
 import { Input } from "../components/ui/Input";
-import { Search, Copy, Check } from "lucide-react";
+import { Search } from "lucide-react";
 
 export default function Home() {
   const [apps, setApps] = useState<AppRecord[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchApps() {
@@ -33,14 +32,6 @@ export default function Home() {
     }
     fetchApps();
   }, []);
-
-  const handleCopyLink = (e: React.MouseEvent, appId: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(`${window.location.origin}/app/${appId}`);
-    setCopiedId(appId);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
 
   const filteredApps = apps.filter(app => {
     const matchesSearch = app.title.toLowerCase().includes(searchQuery.toLowerCase());
@@ -140,19 +131,9 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col">
                   <p className="text-sm text-gray-700 mb-6 flex-1 line-clamp-3">{app.description}</p>
-                  <div className="mt-auto flex space-x-2">
-                    <Link to={`/app/${app.id}`} className="flex-1">
-                      <Button className="w-full">Launch App</Button>
-                    </Link>
-                    <Button
-                      variant="outline"
-                      className="shrink-0 px-3 bg-white"
-                      onClick={(e) => handleCopyLink(e, app.id)}
-                      title="Copy Link"
-                    >
-                      {copiedId === app.id ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4 text-gray-600" />}
-                    </Button>
-                  </div>
+                  <Link to={`/app/${app.id}`} className="mt-auto">
+                    <Button className="w-full">Launch App</Button>
+                  </Link>
                 </CardContent>
               </Card>
             )})}

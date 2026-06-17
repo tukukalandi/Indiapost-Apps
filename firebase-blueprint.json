@@ -1,0 +1,24 @@
+{
+  "collections": [
+    {
+      "collection_name": "apps",
+      "description": "Store web applications with their HTML content.",
+      "security_rules": {
+        "read": "true",
+        "create": "request.auth != null",
+        "update": "request.auth != null && request.auth.uid == resource.data.authorUid",
+        "delete": "request.auth != null && request.auth.uid == resource.data.authorUid"
+      },
+      "schema_enforcement": {
+        "enforce_types": true,
+        "fields": [
+          { "name": "title", "type": "string" },
+          { "name": "description", "type": "string" },
+          { "name": "htmlContent", "type": "string" },
+          { "name": "authorUid", "type": "string" },
+          { "name": "createdAt", "type": "timestamp" }
+        ]
+      }
+    }
+  ]
+}
